@@ -1,0 +1,15 @@
+---
+name: offline-homestead-guides
+display_name: Offline Homestead Guides
+description: Create and maintain compact, source-verified offline homesteading guides
+  with self-contained instructions, local assets and optional verified copies on user-selected
+  storage.
+source: skills/offline-homestead-guides/SKILL.md
+entrypoint: AGENT.md
+target_platforms:
+- claude
+- claude-code
+- cursor
+- openai-agents
+- generic-agent
+safety_level: approval-gated for external or irreversible actions

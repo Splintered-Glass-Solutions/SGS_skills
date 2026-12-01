@@ -58,6 +58,7 @@ your task. Missing tools or permissions should produce an exact blocker.
 | Demo production | Audience, source material, brand assets, authorized capture surface, selected voice and budget | Rehearse locally; do not assume paid access or an approved voice |
 | Time tracking | Client ledger root, actual duration/start evidence and timezone | Ask for missing time; do not manufacture hours from chat length |
 | Resource and usage stewardship | Diagnostic/metrics sources, configured thresholds, observation scope and private checkpoint | Return honest partial coverage; do not invent account access or a monitoring schedule |
+| Offline practical guides | Topic/audience, local conditions/equipment, authoritative sources, output folder and optional backup | Mark unsupported answers and copy operations pending; never assume a personal property or drive |
 | Skill publication | Your archive checkout, verified remote/branch and publishing authority | Prepare reviewable local changes only |
 
 Keep these bindings and all account state in private project configuration.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Offline Homestead Guides"
+  short_description: "Build verified, self-contained offline guides"
+  default_prompt: "Use $offline-homestead-guides for this bounded topic and the user-selected output location."

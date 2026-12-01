@@ -12,6 +12,7 @@ import argparse
 import ast
 import json
 import re
+import subprocess
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
@@ -80,6 +81,18 @@ def markdown_checks(path: Path, text: str) -> list[tuple[int, str]]:
     return findings
 
 
+def ignored_finder_metadata(path: Path, root: Path) -> bool:
+    """Only omit ignored, untracked Finder metadata; tracked copies still fail."""
+    if path.name != ".DS_Store":
+        return False
+    rel = str(path.relative_to(root))
+    tracked = subprocess.run(["git", "-C", str(root), "ls-files", "--error-unmatch", "--", rel], capture_output=True)
+    if tracked.returncode != 1:
+        return False
+    ignored = subprocess.run(["git", "-C", str(root), "check-ignore", "--quiet", "--", rel], capture_output=True)
+    return ignored.returncode == 0
+
+
 def validate(root: Path) -> tuple[list[str], int]:
     hosts = set(json.loads((root / "scripts/public-hosts.json").read_text()))
     problems = []
@@ -95,6 +108,8 @@ def validate(root: Path) -> tuple[list[str], int]:
             continue
         if path.name == ".env" or path.name.startswith(".env.") or path.suffix in {".log", ".sqlite", ".db", ".pem", ".key", ".pyc"}:
             problems.append(f"{rel}: forbidden-public-artifact")
+            continue
+        if ignored_finder_metadata(path, root):
             continue
         data = path.read_bytes()
         try:

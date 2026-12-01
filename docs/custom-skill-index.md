@@ -169,3 +169,7 @@ SGS resource library. Each entry links to its Codex-native `SKILL.md`.
 - [`suprise-inspection`](../skills/suprise-inspection/SKILL.md): Compatibility alias for surprise-inspection.
 - [`reclaim-disk-space`](../skills/reclaim-disk-space/SKILL.md): Audit and reclaim disposable storage while preserving active work.
 - [`3-hour-checkin-mode`](../skills/3-hour-checkin-mode/SKILL.md): Run sustained work with three-hour progress snapshots.
+
+## Offline practical knowledge
+
+- [`offline-homestead-guides`](../skills/offline-homestead-guides/SKILL.md): create source-verified, self-contained guides with local diagrams and optional guarded backup copies.

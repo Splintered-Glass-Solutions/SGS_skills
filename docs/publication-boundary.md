@@ -71,4 +71,7 @@ The checks do not prove arbitrary prose or binaries are anonymous or universally
 usable. Review the full publication diff, examples, metadata, templates and scripts
 for personal names, customer details and implicit private setup. Review binary
 assets visually. Keep this semantic review mandatory even when all checks pass.
+The validator excludes `.DS_Store` only when Git confirms it is both ignored
+and untracked; tracked Finder metadata and other unknown binary files still fail.
+Keep local metadata out of publication without deleting unrelated local files.
 CI also checks that portable outputs match a fresh regeneration.

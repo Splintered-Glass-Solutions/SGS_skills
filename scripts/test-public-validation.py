@@ -5,6 +5,7 @@ import json
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location("public_validation", Path(__file__).with_name("validate-public-library.py"))
@@ -38,6 +39,20 @@ class PublicationGateTests(unittest.TestCase):
     def test_diagnostics_use_rule_names_not_secret_values(self):
         value = "sk-" + "a" * 40
         self.assertEqual([(1, "provider-credential")], gate.scan_text(value, set()))
+
+
+class FinderMetadataTests(unittest.TestCase):
+    def test_only_ignored_untracked_finder_metadata_is_omitted(self):
+        root = Path("/fixture")
+        result = subprocess.CompletedProcess
+        with patch.object(gate.subprocess, "run", side_effect=[result([], 1), result([], 0)]):
+            self.assertTrue(gate.ignored_finder_metadata(root / ".DS_Store", root))
+        with patch.object(gate.subprocess, "run", return_value=result([], 0)) as command:
+            self.assertFalse(gate.ignored_finder_metadata(root / ".DS_Store", root))
+            self.assertEqual(1, command.call_count)
+        with patch.object(gate.subprocess, "run") as command:
+            self.assertFalse(gate.ignored_finder_metadata(root / ".env", root))
+            command.assert_not_called()
 
 
 class TimeTrackingPortabilityTests(unittest.TestCase):
